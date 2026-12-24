@@ -1,242 +1,164 @@
-# 🎙️ HaberOdası AI (Resonote TR)
+<div align="center">
 
-> **NotebookLM "Audio Overview" Klonu & Canlı Kaynak Doğrulamalı (Grounded) Yapay Zekâ Podcast Stüdyosu**
+<img src="./docs/media/studyo-kapak.png" alt="HaberOdası AI podcast stüdyosu tanıtım görseli" width="100%" />
 
-HaberOdası AI; karmaşık metin ve dokümanları monoton bir özet olmaktan çıkarıp, iki yapay zekâ sunucusunun karşılıklı tartıştığı, Türkçe konuşma dinamiklerine göre nefes alan ve konuştuğu her cümlenin belgedeki kanıtını canlı vurgulayan bir yeni nesil sesli medya platformudur.
+# 🎙️ ResonoteTR · HaberOdası AI
 
-[![React 19](https://img.shields.io/badge/React-19.2-61dafb?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.0_Flash-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
-[![Web Speech API](https://img.shields.io/badge/Web_Speech_API-Synthesizer-f4b942)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
-[![Oxlint](https://img.shields.io/badge/Linter-Oxlint-orange)](https://oxc.rs/)
+**Belgelerini iki sunuculu Türkçe podcast sohbetlerine dönüştüren kaynaklı yayın stüdyosu.**
 
----
+[![Canlı demo](https://img.shields.io/badge/🚀_Canlı_Demo-0f766e?style=for-the-badge)](https://resonote-tr.vercel.app)
+[![Tanıtım videosu](https://img.shields.io/badge/🎬_Tanıtım_Videosu-b45309?style=for-the-badge)](./docs/media/ResonoteTR-Tanitim.mp4)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yaseminnartunn/ResonoteTR)
 
-## ⚡ Sektörel "Deprem" ve Çıkış Noktası (The Paradigm Shift)
+[![React](https://img.shields.io/badge/React-19-20232a?style=flat-square&logo=react&logoColor=61dafb)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8)](https://tailwindcss.com/)
+[![Gemini](https://img.shields.io/badge/Gemini-İsteğe_Bağlı-4285f4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Web Speech](https://img.shields.io/badge/Web_Speech-API-b45309?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+[![Vercel](https://img.shields.io/badge/Vercel-Deploy-000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 
-Yapay zekâ ekosistemi ve **Hacker News** gündemi, uzun süre boyunca kullanıcının soru sorup modelin maddeler halinde düz metin ürettiği standart chatbot arayüzlerine sıkışmıştı. 
+[✨ Özellikler](#-özellikler) · [🧭 Mimari](#-sistem-mimarisi) · [⚡ Kurulum](#-hızlı-başlangıç) · [🎧 Kullanım](#-kullanım-rehberi) · [🎬 Video](#-tanıtım-videosu)
 
-Bu ezberi bozan ve sektörde **deprem etkisi yaratan kırılma**, Google'ın **NotebookLM "Audio Overview / Deep Dive"** teknolojisiyle gerçekleşti:
-* **Eski Paradigma:** Metni al, 3 madde halinde özetle ve ekrana yaz.
-* **Yeni Paradigma:** Metni derinlemesine anla, aralarında diyalektik bir ilişki olan iki farklı AI karakter (sunucu) yarat; birbirlerinin sözünü kestikleri, onayladıkları ve gerçek bir radyo stüdyosundaymış gibi tartıştıkları dinamik bir ses akışına dönüştür.
-
-Bu gelişme, **Y Combinator RFS (Request for Startups)** listelerinde yer alan *"Voice Agents with Natural Latency"*, *"Generative Media"* ve *"Explainable AI / Grounded Interfaces"* başlıklarının somut bir kanıtı oldu.
+</div>
 
 ---
 
-## 🚀 Standart Klonun Ötesinde: 100+ Puanlık İnovasyonlarımız
+## 💡 Proje nedir?
 
-Piyasadaki standart klon projeleri genellikle metni sırayla okuyan iki robotik TTS (Text-to-Speech) sesinden ve basit bir diyalog çıktısından ibarettir (85 puan tabakası). 
+HaberOdası AI, bir PDF veya metni incelemek isteyen kullanıcıya iki farklı sunucunun konuştuğu bir dinleme deneyimi sunar. **Deniz** moderatör olarak sorular sorar, **Barış** analist olarak bağlamı açıklar. Oynatma sırasında ilgili kaynak parçası vurgulanır ve transkript üzerinden konuşmanın başka bir bölümüne geçilebilir.
 
-**HaberOdası AI**, bu yapıyı kırarak projeyi bir üst seviyeye taşıyan 3 temel mühendislik inovasyonu barındırır:
+Proje, NotebookLM'in sesli özet deneyiminden esinlenen bağımsız bir eğitim prototipidir.
 
-### 1. 🎯 Canlı Kaynak Doğrulama & Senkronize Vurgu (Live Citation Grounding)
-* **Problem:** Yapay zekâ podcast sunucuları konudan sapabilir veya halüsinasyon görebilir; dinleyici bilginin kaynağını bilemez.
-* **Bizim Çözümümüz:** Üretilen her konuşma satırı (`DialogueTurn`), kaynak dokümandaki `sourceChunkId`, sayfa numarası ve doğrudan alıntı (`excerpt`) ile sıkı sıkıya eşleştirilir.
-* **Canlı UI Etkileşimi:** Ses çalarken, sol ekrandaki doküman otomatik olarak ilgili paragrafa kayar (`auto-scroll`) ve konuşulan kanıt metni canlı olarak vurgulanır (`visual glow/pulse`).
+## ✨ Özellikler
 
-### 2. 🗣️ Türkçe Konuşma Dinamikleri & Araya Girme Motoru (Interjection Engine)
-* **Problem:** Standart ses motorları satır bitince durur, sıra tabanlı okur ve samimiyetten uzaktır.
-* **Bizim Çözümümüz:** 
-  * Sunucu A (*Deniz - Meraklı, sorgulayan moderatör*) ve Sunucu B (*Barış - Veri odaklı analist*) olmak üzere iki zıt ses karakteri kurgulandı.
-  * Türkçeye özgü doğal dolgu kelimeleri, onaylama sesleri (*"kesinlikle", "bir saniye ama", "hı-hım", "aynen öyle"*) ve mikro bekleme süreleri (`pauseAfterMs`) algoritmaya dahil edildi.
+| Özellik | Nasıl çalışır? |
+|---|---|
+| 📄 **Belge içe aktarma** | PDF, TXT ve Markdown dosyalarını yükle veya metni yapıştır. |
+| 🎭 **İki sunucu** | Deniz ve Barış için farklı konuşma hızları ve ses tonları kullanılır. |
+| 🎯 **Kaynak eşleme** | Diyalog satırları kaynak blokları ve sayfa bilgileriyle ilişkilendirilir. |
+| ✨ **Canlı vurgu** | Oynatma ilerledikçe ilgili kaynak parçası görünür hale gelir. |
+| 🎛️ **İki yayın tonu** | Akademik veya samimi anlatım seçilebilir. |
+| 🧩 **Yerel üretim** | API anahtarı olmadan kural tabanlı senaryo oluşturulabilir. |
+| 🤖 **Gemini seçeneği** | İsteğe bağlı API anahtarıyla modelden yapılandırılmış diyalog istenir. |
+| ⏯️ **Oynatma kontrolleri** | Oynat, duraklat, durdur ve transkript satırları arasında geçiş yap. |
 
-### 3. 🎛️ Çift Yayın Modu (Dual-Tone Architecture)
-* Kullanıcı tek bir tıklamayla podcast'in üslubunu değiştirebilir:
-  * **Akademik & Analitik Mod:** Terminolojiye sadık, metodolojik ve derinlemesine tartışma dili.
-  * **Kahve Sohbeti / Samimi Mod:** Karmaşık konuları gündelik metaforlarla basitleştiren, esprili ve akıcı sokak dili.
+## 🖼️ Stüdyo önizlemesi
 
----
+<img src="./docs/media/kaynak-esleme.png" alt="Kaynak belge ve transkript özelliklerini gösteren tanıtım çizimi" width="100%" />
 
-## 🛠️ Mimari ve Veri Modeli
+*Bu görseller proje için hazırlanmış tanıtım çizimleridir. Gerçek arayüzü [canlı demoda](https://resonote-tr.vercel.app) görebilirsin.*
 
-Sistem, üretilen her diyaloğu deterministik bir JSON şemasına zorlar:
-
-```typescript
-interface DialogueTurn {
-  id: string;
-  speaker: "hostA" | "hostB";
-  speakerName: string;
-  text: string;
-  emotion: "curious" | "insightful" | "skeptical" | "enthusiastic" | "humorous";
-  interjectionType?: "interruption" | "agreement" | "pivot";
-  pauseAfterMs: number;
-  grounding: {
-    sourceChunkId: string;
-    pageNumber: number;
-    excerpt: string;
-  };
-}
-```
-
-### 🧩 Uçtan Uca Sistem Akışı (System Architecture)
+## 🧭 Sistem mimarisi
 
 ```mermaid
 flowchart TD
-    A[Girdi: PDF Dokümanı veya Ham Metin] --> B[extractPdf.js / chunkDocument.js]
-    B --> C[Paragraf & Sayfa Parçalama: chk_1, chk_2...]
-    C --> D{Gemini API Anahtarı Var mı?}
-    D -- Evet --> E[Gemini 2.0 Flash API: Structured JSON Output]
-    D -- Hayır / Hata --> F[Yerel Hibrit Fallback & Mock Stüdyo]
-    E --> G[normalizeTurns: Doğrulama ve Grounding Eşleme]
+    A["PDF / TXT / Markdown / Metin"] --> B["Metin çıkarma"]
+    B --> C["Kaynak parçaları ve sayfalar"]
+    C --> D{"Gemini anahtarı var mı?"}
+    D -->|Evet| E["Gemini ile diyalog üretimi"]
+    D -->|Hayır| F["Yerel senaryo üretimi"]
+    E -->|Yanıt alınamazsa| F
+    E --> G["Diyalog ve kaynak eşleme"]
     F --> G
-    G --> H[usePodcastPlayer: Web Speech API Kuyruk Yöneticisi]
-    H --> I[Canlı Stüdyo Arayüzü]
-    I --> J[Sol Panel: DocumentViewer Auto-Scroll & Chunk Glow]
-    I --> K[Sağ Üst: HostStage Karakter Frekans Dalgaları & Alıntı Rozeti]
-    I --> L[Sağ Alt: İnteraktif Transcript & Seek Özelliği]
+    G --> H["Web Speech API oynatıcı"]
+    H --> I["Kaynak vurgusu"]
+    H --> J["Etkileşimli transkript"]
 ```
 
----
+| Katman | Dosyalar | Sorumluluk |
+|---|---|---|
+| Arayüz | `src/components/` | Kontroller, kaynak görünümü, sunucular ve transkript |
+| Oynatma | `src/hooks/usePodcastPlayer.js` | Konuşma sırası ve oynatma durumu |
+| Belge işleme | `src/lib/extractPdf.js`, `chunkDocument.js` | Metin çıkarma ve parçalara ayırma |
+| Senaryo | `src/lib/gemini.js`, `localScript.js`, `mockStudio.js` | Model, yerel üretim ve örnek senaryo |
+| Tonlar | `src/lib/promptTemplates.js` | Yayın tonları ve model istemleri |
 
-## 🎭 Sunucu Profilleri ve Ses Kimlikleri
+## ⚡ Hızlı başlangıç
 
-| Sunucu | Karakter Rolü | Ton & Dinamik | Web Speech Parametreleri | Tipik Kalıplar |
-| :--- | :--- | :--- | :--- | :--- |
-| **Deniz (Host A)** | Meraklı Moderatör, Dinleyici Köprüsü | Meraklı, sorgulayan, şaşıran, hızlandıran | `pitch: 1.12` / `rate: 1.06` (Kadın vokal öncelikli) | *"Bir saniye ama...", "Hı-hım", "Nasıl yani?", "Çok ilginç..."* |
-| **Barış (Host B)** | Veri Odaklı Analist, Derin Dalıcı | Sakin, analitik, bağlam kuran, temkinli | `pitch: 0.86` / `rate: 0.92` (Erkek/Bariton vokal öncelikli) | *"Kesinlikle", "Aslında nüans şu...", "Kaynağa bakarsak...", "Aynen öyle"* |
+**Gereksinimler:** Node.js 22.12+ ve npm.
 
----
-
-## 💻 Kullanılan Teknolojiler ve Kütüphaneler
-
-### 1. Modern Ön Yüz Çekirdeği
-* **[React 19](https://react.dev/)**: En güncel React çekirdeği ile reaktif durum yönetimi ve bileşen mimarisi.
-* **[Vite 8](https://vitejs.dev/)**: Ultra hızlı HMR (Hot Module Replacement) geliştirme ortamı ve optimize edilmiş üretim derlemesi.
-* **[Tailwind CSS v4](https://tailwindcss.com/)**: CSS `@theme` değişkenleriyle özel renk paleti (`ink`, `panel`, `gold`, `mint`, `paper`), cam morfizmleri ve `chunk-glow` animasyonları.
-* **[Lucide React](https://lucide.dev/)**: Modern radyo stüdyosu kontrolleri ve durum ikonları.
-
-### 2. Doküman ve Yapay Zekâ Motoru
-* **[PDF.js (`pdfjs-dist`)](https://mozilla.github.io/pdf.js/)**: İstemci tarafında sunucusuz (client-side) PDF ayrıştırma ve sayfa bazlı metin çıkarımı.
-* **[Google Gemini API (`gemini-2.0-flash`)](https://ai.google.dev/)**: Yapılandırılmış JSON şeması (`response_mime_type: "application/json"`) ile sıfır halüsinasyonlu diyalog ve alıntı eşleme.
-* **Gelişmiş Fallback Sistemi (`localScript.js` & `mockStudio.js`)**: API anahtarı girilmese veya kota aşılsa dahi dokümandan akıllıca diyalog sentezleyebilen yerel kural motoru.
-
-### 3. Ses ve Canlı Senkronizasyon
-* **[Web Speech API (`SpeechSynthesis`)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)**: Harici ağır ses kütüphanelerine ihtiyaç duymadan tarayıcının yerel Türkçe ses motorlarını dinamik perde (`pitch`) ve hız (`rate`) modülasyonuyla çalıştırma.
-* **Akıllı Mikro-Gecikme Yönetimi (`pauseAfterMs`)**: Cümle aralarında doğal nefes alma ve düşünme aralıkları sağlayan asenkron zamanlayıcı mimarisi.
-
-### 4. Kod Kalitesi
-* **[Oxlint](https://oxc.rs/)**: Rust tabanlı ultra hızlı JavaScript/JSX statik kod analizi.
-
----
-
-## 📂 Proje Dizin Yapısı
-
-```plaintext
-ResonoteTR/
-├── public/                 # Statik web varlıkları
-├── src/
-│   ├── assets/             # Görseller ve medya
-│   ├── components/         # Stüdyo UI Bileşenleri
-│   │   ├── ControlBar.jsx     # Dosya yükleme, ton seçimi, API girişi ve playback kontrolleri
-│   │   ├── DocumentViewer.jsx # Canlı kayan kaynak doküman ve parlayan (glow) bloklar
-│   │   ├── HostStage.jsx      # Deniz & Barış animasyonlu avatarları ve ses dalgaları
-│   │   └── Transcript.jsx     # Tıklanabilir, etkileşimli podcast diyalog dökümü
-│   ├── hooks/
-│   │   └── usePodcastPlayer.js # Web Speech API kuyruk, duraklatma ve alıntı senkronizasyon kancası
-│   ├── lib/
-│   │   ├── chunkDocument.js    # Metinleri anlamsal bloklara (chunk) bölen algoritma
-│   │   ├── extractPdf.js       # PDF.js istemci tarafı metin çıkarma fonksiyonu
-│   │   ├── gemini.js           # Gemini 2.0 Flash entegrasyonu ve hata yönetimi
-│   │   ├── localScript.js      # API anahtarsız durumlarda çalışan yerel diyalog sentezleyici
-│   │   ├── mockStudio.js       # Hazır Akdeniz tarımı örnek senaryosu ve doğrulanmış chunk verisi
-│   │   └── promptTemplates.js  # Akademik ve Samimi mod sistem komutları & JSON şemaları
-│   ├── App.jsx             # Ana stüdyo yerleşimi ve reaktif durum akışı
-│   ├── index.css           # Tailwind v4 tema tanımlamaları, glow ve dalga animasyonları
-│   └── main.jsx            # React 19 kök başlatıcı
-├── .env.example            # Örnek ortam değişkenleri şablonu
-├── package.json            # Bağımlılıklar ve npm scriptleri
-├── vite.config.js          # Vite eklenti ve derleme yapılandırması
-└── README.md               # Detaylı proje dokümantasyonu
-```
-
----
-
-## ⚙️ Kurulum ve Yerel Çalıştırma
-
-Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları sırasıyla uygulayabilirsiniz:
-
-### 1. Depoyu Klonlayın
 ```bash
-git clone https://github.com/kullanici-adiniz/ResonoteTR.git
+git clone https://github.com/yaseminnartunn/ResonoteTR.git
 cd ResonoteTR
-```
-
-### 2. Bağımlılıkları Yükleyin
-Proje **Node.js 18+** sürümünü gerektirir:
-```bash
-npm install
-```
-
-### 3. Ortam Değişkenlerini Ayarlayın (İsteğe Bağlı)
-Kök dizindeki `.env.example` dosyasını `.env` olarak kopyalayın:
-```bash
-cp .env.example .env
-```
-Dosya içerisine Gemini API anahtarınızı ekleyin:
-```env
-VITE_GEMINI_API_KEY=AIzaSy...
-```
-
-> 💡 **Not:** API anahtarını `.env` dosyasına yazmak zorunda değilsiniz. Uygulama arayüzündeki üst kontrol çubuğundan dilediğiniz zaman API anahtarınızı yapıştırabilir ya da **hiç anahtar girmeden** yerel sentezleyici / hazır Akdeniz senaryosu ile anında çalıştırabilirsiniz.
-
-### 4. Geliştirme Sunucusunu Başlatın
-```bash
+npm ci
 npm run dev
 ```
-Terminalde belirtilen yerel adresi (varsayılan: `http://localhost:5173`) tarayıcınızda açın.
+
+Terminalde gösterilen adresi aç. Örnek senaryo ilk açılışta hazırdır.
+
+### 🤖 İsteğe bağlı Gemini kullanımı
+
+Uygulamanın API anahtarı alanından anahtar girebilirsin. Yerel geliştirme için `.env.example` dosyasını `.env` olarak kopyalayıp `VITE_GEMINI_API_KEY` değerini de ayarlayabilirsin. Vite ortam değişkenleri istemci derlemesine dahil edilebilir. Paylaşılan yayınlarda kişisel anahtarını derlemeye ekleme.
+
+Anahtar yoksa yerel senaryo yolu kullanılabilir. Gemini isteği başarısız olursa uygulama yerel üretime döner.
+
+### 🛠️ Komutlar
+
+| Komut | İşlev |
+|---|---|
+| `npm run dev` | Yerel geliştirme sunucusu |
+| `npm run build` | `dist/` üretim çıktısı |
+| `npm run preview` | Üretim çıktısını yerelde görüntüleme |
+| `npm run lint` | Oxlint ile statik kod kontrolü |
+
+## 🎧 Kullanım rehberi
+
+1. **Örneği dinle.** [Canlı demoyu](https://resonote-tr.vercel.app) aç ve **Oynat** düğmesine bas.
+2. **Kaynağını ekle.** **PDF / metin** ile dosya yükle veya **Metin yapıştır** seçeneğini kullan.
+3. **Tonu seç.** Akademik ya da Samimi yayın tonunu belirle.
+4. **Senaryoyu üret.** **Deep Dive üret** ile diyaloğu hazırla. İstersen Gemini anahtarı kullan.
+5. **Takip et.** Oynatma sırasında kaynak vurgusunu izle. Transkriptte bir satıra tıklayarak o bölüme geç.
+
+> 🔊 Sesler tarayıcı ve işletim sistemindeki konuşma sentezi seçeneklerine bağlıdır. Türkçe ses desteği ve ses karakterleri cihazlar arasında değişebilir.
+
+## 🎬 Tanıtım videosu
+
+[▶️ ResonoteTR tanıtım videosunu aç · 48 sn · MP4](./docs/media/ResonoteTR-Tanitim.mp4)
+
+Video belge yükleme, senaryo üretimi, iki sunucu ve kaynak takibi akışını görsel kartlarla anlatır. Sessiz tanıtım videosudur. [YouTube yayın metni ve çekim akışı](./docs/VIDEO.md) dosyasında seslendirme taslağı bulunur.
+
+## ☁️ Vercel
+
+**Canlı adres:** [https://resonote-tr.vercel.app](https://resonote-tr.vercel.app)
+
+Vercel'de projeyi içe aktarırken Vite çerçevesini, `npm run build` komutunu ve `dist` çıktı dizinini seç. Anahtarsız örnek akışı için ortam değişkeni gerekmez.
+
+## 📁 Dizin yapısı
+
+```text
+ResonoteTR/
+├── src/
+│   ├── components/    # Stüdyo arayüzü
+│   ├── hooks/         # Oynatma yönetimi
+│   ├── lib/           # Belge, senaryo ve kaynak işlemleri
+│   ├── App.jsx        # Ana uygulama
+│   └── index.css      # Tema ve animasyonlar
+├── docs/
+│   ├── media/         # Tanıtım görselleri ve MP4
+│   └── VIDEO.md       # Video anlatım taslağı
+├── public/            # Statik dosyalar
+├── .env.example       # Ortam değişkeni örneği
+└── vite.config.js
+```
+
+## 🧪 Demo kontrol listesi
+
+- [ ] Örnek senaryoyu oynat ve duraklat.
+- [ ] Bir metin yapıştırıp yerel senaryo üret.
+- [ ] Akademik ve Samimi tonlarını dene.
+- [ ] Transkript satırına tıkla ve kaynak vurgusunu izle.
+- [ ] `npm run build` ile üretim derlemesini kontrol et.
+
+## 🔎 Kapsam ve sınırlamalar
+
+Kaynak eşleme, üretilen diyaloğu belge parçalarıyla ilişkilendirmeye yardımcı olur. Yapay zekâ çıktıları ve alıntılar kullanıcı tarafından kaynakla karşılaştırılmalıdır. Proje ses sentezi için tarayıcı API'sini kullanır. Seslerin doğallığı kullanılan sisteme bağlıdır.
 
 ---
 
-## 🛠️ Kullanılabilir Komutlar (NPM Scripts)
+<div align="center">
 
-| Komut | Açıklama |
-| :--- | :--- |
-| `npm run dev` | Vite geliştirme sunucusunu başlatır (HMR aktif). |
-| `npm run build` | Üretim (production) için optimize edilmiş statik dosyaları `dist/` klasörüne derler. |
-| `npm run preview` | Derlenen `dist/` paketini yerel ortamda önizler. |
-| `npm run lint` | Oxlint ile projede statik kod analizi ve linter denetimi yapar. |
+**🎙️ HaberOdası AI · ResonoteTR**
 
----
+[🚀 Canlı demo](https://resonote-tr.vercel.app) · [💻 Kaynak kod](https://github.com/yaseminnartunn/ResonoteTR) · [🎬 Video](./docs/media/ResonoteTR-Tanitim.mp4)
 
-## 🖥️ Kullanım Rehberi
-
-1. **Örnek Senaryo ile Hemen Başlama:**
-   * Sayfa ilk açıldığında yerleşik *"Akdeniz Tarımında Su Güvenliği"* dokümanı ve diyaloğu hazır gelir.
-   * Kontrol çubuğundaki **Oynat (Play)** butonuna basarak doğrudan deneyimleyebilirsiniz.
-2. **Kendi Belgenizi Yükleme:**
-   * **PDF / Metin** butonuna tıklayarak bilgisayarınızdan bir `.pdf`, `.txt` veya `.md` dosyası seçin.
-   * Veya **Metin Yapıştır** butonunu kullanarak uzun bir makaleyi yapıştırıp parçalara bölün.
-3. **Yayın Modunu Seçme:**
-   * **Akademik:** Kavramsal, metodolojik ve analitik derinlemesine tartışma.
-   * **Samimi:** Günlük sokak dili, esprili ve samimi kahve sohbeti.
-4. **Deep Dive Üretimi:**
-   * Gemini API anahtarınız girilmişse **Deep Dive Üret** butonuna tıklayın. Model, doküman parçalarınızı analiz edip kaynak alıntılarıyla bezeli bir diyalog oluşturur.
-   * API anahtarınız yoksa akıllı yerel motor devreye girerek belgenizi anında seslendirilebilir bir senaryoya dönüştürür.
-5. **Dinleme ve Canlı Takip:**
-   * Oynatma esnasında Deniz veya Barış konuştukça sol taraftaki doküman ilgili bölüme otomatik odaklanır ve sarı altın (`gold glow`) parlamayla alıntıyı gösterir.
-   * Sağ taraftaki **Transkript** üzerinden herhangi bir satıra tıklayarak podcast'i dilediğiniz noktaya anında atlatabilirsiniz (`seek`).
-
----
-
-## 🎧 Tarayıcı Uyumluluğu ve Ses İpuçları
-
-* **Önerilen Tarayıcılar:** En doğal Türkçe TTS deneyimi için **Google Chrome** veya **Microsoft Edge** önerilir (Bu tarayıcılar yerleşik yüksek kaliteli Türkçe doğal ses paketleri barındırır).
-* **Ses Seçimi:** Sistem; Deniz için kadın tonlarını (`Filiz`, `Yelda`, `Zehra`), Barış için ise erkek/bariton tonlarını (`Tolga`, `Emre`) otomatik olarak algılar ve eşleştirir.
-
----
-
-## 🤝 Katkıda Bulunma (Contributing)
-
-1. Projeyi Fork'layın (`Fork`).
-2. Yeni bir özellik dalı oluşturun (`git checkout -b feature/YeniOzellik`).
-3. Değişikliklerinizi commit'leyin (`git commit -m 'feat: Yeni özellik eklendi'`).
-4. Dalınıza push yapın (`git push origin feature/YeniOzellik`).
-5. Bir **Pull Request** açın.
-
----
-
-## 📄 Lisans
-
-Bu proje **MIT Lisansı** altında lisanslanmıştır. Detaylar için ilgili lisans dosyasına göz atabilirsiniz.
+</div>
